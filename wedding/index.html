@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Wedding Invitation — Hafees &amp; Surathul</title>
+
+<!-- ▼ EDIT: replace with your real hosted URLs (WhatsApp/Instagram previews need absolute URLs) -->
+<meta property="og:title" content="Hafees ♡ Surathul | Wedding Invitation">
+<meta property="og:description" content="Together with our families, we warmly invite you to our wedding.">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-FOLDER/preview.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-FOLDER/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hafees ♡ Surathul | Wedding Invitation">
+<meta name="twitter:description" content="Together with our families, we warmly invite you to our wedding.">
+<meta name="twitter:image" content="https://YOUR-USERNAME.github.io/YOUR-FOLDER/preview.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Lato:wght@300;400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+/* ═════════════ THEME — "Frosted Botanical" (sage · ivory · antique gold) ═════════════ */
+:root{
+  --ivory:#F6F2E6; --cream:#FBF9F1;
+  --sage:#A9B89A; --sage-lt:#CBD6BF;
+  --olive:#56654A; --olive-deep:#36442F; --olive-dark:#222C1C; --ink:#2F3B28;
+  --gold:#B8963A; --gold-lt:#E3C770; --gold-pale:#F1E1A6; --gold-ink:#6E551A;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --hs:100px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#C9D2BC;font-family:'Lato',sans-serif;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.unlocked{overflow-y:auto}
+body.popup-open{overflow:hidden!important}
+img{display:block}
+.ar{font-family:'Amiri',serif;letter-spacing:0!important}
+
+/* ═════════════ BLUR → CLEAR text effect (used by every text) ═════════════ */
+.bl{opacity:0;filter:blur(14px);transform:translateY(10px) scale(1.03);
+  transition:opacity 1.4s var(--ease),filter 1.4s var(--ease),transform 1.4s var(--ease);
+  transition-delay:var(--d,0s)}
+.bl.in,.show .bl{opacity:1;filter:blur(0);transform:none}
+.bl.fin{filter:none;transform:none;transition:none}   /* finished text drops its GPU layer */
+@media (prefers-reduced-motion:reduce){.bl{transition-duration:.01s;filter:none}}
+
+/* ═════════════ Background layers ═════════════ */
+#bgblur{position:fixed;inset:0;z-index:0;background:url('bg-wash.jpg') center/cover no-repeat}
+#stage{position:fixed;top:0;overflow:hidden;z-index:1;background:#D9DCCB;box-shadow:0 0 90px rgba(34,44,28,.35)}
+.media{position:absolute}
+.media>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#still,#wash{opacity:0}
+#stage.ended #vid{visibility:hidden}
+#stage.ended #still{opacity:1}
+
+/* Music button */
+#music-btn{position:fixed;top:16px;right:16px;z-index:1001;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);
+  background:rgba(34,44,28,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .3s,box-shadow .3s;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#music-btn:hover{background:rgba(34,44,28,.92);box-shadow:0 0 20px rgba(212,175,55,.45)}
+#music-btn svg{width:18px;height:18px;fill:none;stroke:var(--gold-lt);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes loadingRing{0%,100%{box-shadow:0 0 0 2px rgba(212,175,55,.2)}50%{box-shadow:0 0 0 7px rgba(212,175,55,.35)}}
+#music-btn.loading{animation:loadingRing 1.4s ease-in-out infinite}
+
+/* ═════════════ Tap-to-open screen ═════════════ */
+#tapui{position:fixed;inset:0;z-index:300;cursor:pointer;touch-action:manipulation;transition:opacity .6s ease}
+#tapui.gone{opacity:0;pointer-events:none}
+  .seal-ring{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(184,150,58,.95);box-shadow:0 0 14px rgba(227,199,112,.7);
+  animation:ringPulse 2.2s ease-out infinite;pointer-events:none}
+  .seal-ring.r2{animation-delay:1.1s}
+@keyframes ringPulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.5);opacity:0}}
+#tap-prompt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;
+  padding:12px 24px 11px;border-radius:40px;background:rgba(251,249,241,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(54,68,47,.18)}
+#tap-prompt b{font-family:'Cinzel',serif;font-weight:600;font-size:13px;letter-spacing:.26em;color:var(--olive-deep);text-transform:uppercase}
+#tap-prompt small{font-family:'Lato',sans-serif;font-size:11.5px;letter-spacing:.14em;color:var(--olive);font-weight:400}
+#tap-prompt i{font-style:normal;font-size:16px;color:var(--gold-ink);animation:arrowUp 1.8s ease-in-out infinite}
+@keyframes arrowUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ═════════════ Dua (inside the frosted card — NO dark overlay) ═════════════ */
+#dua{position:absolute;inset:0;z-index:20;pointer-events:none;transition:opacity 1s ease,filter 1s ease}
+#dua.out{opacity:0;filter:blur(10px)}
+#dua-block{position:absolute;width:320px;transform-origin:top left;text-align:center;text-shadow:0 0 16px rgba(255,255,255,.6)}
+.dua-line{width:54%;height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.dua-arabic{font-size:24px;line-height:2.05;color:var(--olive-deep);direction:rtl;margin-bottom:16px}
+.dua-trans{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:17px;line-height:1.85;color:#44543A;margin:18px 0 22px}
+.dua-label{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+
+/* ═════════════ Scroll column ═════════════ */
+#content{position:relative;z-index:5;margin:0 auto}
+#hero{position:relative}
+#hero-block{position:absolute;left:0;top:0;width:320px;transform-origin:top left;text-align:center;color:var(--ink);text-shadow:0 0 14px rgba(255,255,255,.55)}
+#hero-block.compact .opt{display:none}
+.h-bism{font-size:26px;line-height:1.5;direction:rtl;color:var(--olive-deep)}
+.h-sub{text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:14px;line-height:1.5;color:var(--olive);margin-top:2px}
+.gdiv{display:block;width:56%;height:1px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.h-ayah{font-size:26px;line-height:1.7;direction:rtl;color:var(--olive-deep)}
+.h-trans{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;line-height:1.4;color:#4A5A3E}
+.h-attr{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;color:var(--gold-ink);margin-top:4px;font-weight:600}
+.h-rings{margin:8px 0 2px}
+.h-rings img{height:34px;margin:0 auto;object-fit:contain}
+.h-par{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:15px;line-height:1.35;color:#5E4813;margin-top:8px}
+.h-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:27px;line-height:1.15;color:var(--olive-dark);margin-top:3px;text-wrap:balance}
+.h-deg{font-family:'Lato',sans-serif;font-weight:400;font-size:12px;letter-spacing:.12em;color:var(--gold-ink);margin-top:3px}
+.h-amp{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;line-height:1.1;color:var(--gold);margin:6px 0 0;text-shadow:0 0 10px rgba(255,255,255,.7)}
+.h-inv{text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;line-height:1.55;color:#3F4F34}
+.lamp{position:absolute;height:70px;width:auto;pointer-events:none;opacity:.95;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+#lampL,#lampR{opacity:0;transition:opacity 1.4s ease}   /* hero lamps: shown by JS after the dua */
+.scroll-cue{position:absolute;left:0;width:100%;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3em;padding-left:.3em;color:var(--olive-deep);font-weight:600;text-transform:uppercase;text-shadow:0 0 10px rgba(255,255,255,.7)}
+.scroll-cue span{display:block;font-size:17px;margin-top:4px;animation:arrowDown 2s ease-in-out infinite;letter-spacing:0}
+@keyframes arrowDown{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* Frosted panels */
+.sec{padding:28px 16px}
+.panel{position:relative;border-radius:30px;padding:46px 20px 42px;text-align:center;overflow:hidden;
+  background:linear-gradient(165deg,rgba(252,250,243,.88),rgba(236,240,224,.78)),url('rustic-texturedscrappaper.png') center/cover;
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 22px 60px rgba(54,68,47,.22),inset 0 1px 0 rgba(255,255,255,.8)}
+.panel::before{content:'';position:absolute;top:18px;left:25%;right:25%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.eyebrow{font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:10px}
+.title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(30px,8vw,38px);line-height:1.15;color:var(--olive-dark)}
+.sub{font-family:'Lato',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);margin-top:8px}
+.deco-flower{position:absolute;bottom:0;height:120px;width:auto;pointer-events:none;opacity:.95}
+.deco-flower.l{left:0;transform:scaleX(-1)}.deco-flower.r{right:0}
+
+/* Scratch */
+.s-circles{display:flex;justify-content:center;gap:12px;margin-top:34px}
+.s-wrap{width:var(--hs);height:calc(var(--hs)*.96);position:relative;overflow:hidden;clip-path:url(#heartClip)}
+.s-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:600;font-size:clamp(17px,5vw,22px);color:var(--olive-deep);
+  background:linear-gradient(160deg,#FBF9F1,#E9E6D0);padding-top:10px;transition:color .4s,transform .5s cubic-bezier(.175,.885,.32,1.275)}
+.s-text.revealed{color:var(--gold-ink);transform:scale(1.07)}
+.s-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.s-hint{font-family:'Lato',sans-serif;font-size:12px;letter-spacing:.16em;color:var(--olive);margin-top:22px}
+.s-footer{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:22px;color:var(--olive-deep);margin-top:26px;opacity:0;transition:opacity 1.2s ease}
+.s-footer.on{opacity:1}
+.prtcl{position:fixed;border-radius:50%;pointer-events:none;z-index:998}
+
+/* Paper popup */
+.paper-backdrop{position:fixed;inset:0;background:rgba(34,44,28,.45);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:599;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.paper-backdrop.on{opacity:1;pointer-events:auto}
+.paper-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-200%) rotate(-3deg);z-index:700;width:min(250px,72vw);opacity:0;pointer-events:none;cursor:pointer}
+.paper-popup.falling{animation:paperDrop 1s cubic-bezier(.22,1,.36,1) forwards,paperSway 3.2s ease-in-out 1s infinite;pointer-events:auto}
+@keyframes paperDrop{0%{opacity:0;transform:translate(-50%,-200%) rotate(-5deg)}55%{opacity:1}80%{transform:translate(-50%,-53%) rotate(2deg)}100%{opacity:1;transform:translate(-50%,-56%) rotate(-2deg)}}
+@keyframes paperSway{0%,100%{transform:translate(-50%,-56%) rotate(-2deg)}50%{transform:translate(-50%,-52%) rotate(1.5deg)}}
+.paper-popup::before{content:'';position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:1.5px;height:36px;background:linear-gradient(to bottom,transparent,var(--gold))}
+.paper-popup::after{content:'';position:absolute;top:-42px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold)}
+.paper-body{background:linear-gradient(rgba(251,249,241,.55),rgba(246,242,230,.55)),url('rustic-texturedscrappaper.png') center/cover,#F1ECDA;
+  border-radius:4px;padding:30px 20px 28px;border:1px solid rgba(184,150,58,.45);box-shadow:0 20px 50px rgba(0,0,0,.4);text-align:center}
+.paper-tag{font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.3em;color:var(--gold-ink);display:block;margin-bottom:6px}
+.paper-date{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:70px;line-height:1;color:var(--olive-deep);display:block}
+.paper-month{font-family:'Lato',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.28em;color:var(--olive);text-transform:uppercase;display:block;margin:4px 0 12px}
+.paper-heart{font-size:22px;color:var(--gold);display:block;margin-bottom:8px;animation:hpulse 2s ease-in-out infinite}
+@keyframes hpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.paper-names{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:22px;line-height:1.3;color:var(--olive-dark);display:block}
+.paper-tap{font-family:'Lato',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--olive);display:block;margin-top:14px}
+
+/* Countdown — gold rings */
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:34px}
+.cd-unit{display:flex;flex-direction:column;align-items:center}
+.cd-ring{position:relative;width:100%;max-width:84px;aspect-ratio:1}
+.cd-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cd-ring circle{fill:rgba(255,255,255,.35);stroke-width:4;}
+.cd-ring .trk{stroke:rgba(184,150,58,.28);fill:rgba(251,249,241,.55)}
+.cd-ring .prg{fill:none;stroke:url(#goldGrad);stroke-linecap:round;stroke-dasharray:276.46;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+.cd-ring .prg.nt{transition:none}
+.cd-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:600;font-size:clamp(20px,5.6vw,26px);color:var(--olive-deep)}
+.cd-num.tick{animation:tickIn .55s ease}
+@keyframes tickIn{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}
+.cd-name{font-family:'Lato',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;color:var(--gold-ink);text-transform:uppercase;margin-top:10px}
+.cd-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:18px;color:#4A5A3E;margin-top:28px;line-height:1.5}
+.cd-done{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:24px;color:var(--gold-ink);margin-top:20px;display:none}
+.lamp.cl{top:0;left:12px}.lamp.cr{top:0;right:12px;transform:scaleX(-1)}
+
+/* Events (flip) */
+.swipe-hint{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 14px}
+.swipe-hint i{width:28px;height:1px;background:linear-gradient(to right,transparent,var(--gold))}.swipe-hint i.r{background:linear-gradient(to left,transparent,var(--gold))}
+.swipe-hint span{font-family:'Lato',sans-serif;font-size:11.5px;letter-spacing:.2em;color:var(--olive);text-transform:uppercase}
+.ctrl-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+#pause-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(184,150,58,.6);background:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#pause-btn svg{width:14px;height:14px;fill:var(--gold-ink)}
+.ctrl-label{font-family:'Lato',sans-serif;font-size:11.5px;letter-spacing:.16em;color:var(--olive);text-transform:uppercase}
+.flip-progress{max-width:300px;margin:0 auto 20px;height:2px;background:rgba(184,150,58,.2);border-radius:2px;overflow:hidden}
+.flip-bar{height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(to right,var(--gold),var(--gold-lt))}
+.flip-scene{width:min(310px,100%);height:410px;margin:0 auto 22px;perspective:1200px;position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.45,.05,.15,1)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;overflow:hidden;
+  background:linear-gradient(rgba(251,249,241,.9),rgba(243,240,226,.9)),url('rustic-texturedscrappaper.png') center/cover,#F6F2E6;
+  border:1px solid rgba(184,150,58,.45);box-shadow:0 20px 44px rgba(54,68,47,.25)}
+.flip-back{transform:rotateY(180deg)}
+.face-ribbon{padding:22px 20px 16px;background:linear-gradient(135deg,rgba(54,68,47,.94),rgba(34,44,28,.96));border-bottom:2px solid var(--gold)}
+.face-badge{display:inline-block;font-family:'Cinzel',serif;font-weight:600;font-size:11px;letter-spacing:.28em;color:var(--gold-lt);text-transform:uppercase;border:1px solid rgba(227,199,112,.5);border-radius:30px;padding:5px 14px;margin-bottom:10px}
+.face-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:34px;line-height:1.1;color:var(--ivory);display:block}
+.face-sub{font-family:'Lato',sans-serif;font-size:12px;letter-spacing:.22em;color:var(--sage-lt);text-transform:uppercase;display:block;margin-top:5px}
+.face-body{padding:8px 20px 0}
+.face-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(184,150,58,.25);text-align:left}
+.face-row:last-child{border-bottom:none}
+.face-ico{width:36px;height:36px;border-radius:50%;flex-shrink:0;background:rgba(184,150,58,.14);border:1px solid rgba(184,150,58,.4);display:flex;align-items:center;justify-content:center}
+.face-ico svg{width:16px;height:16px;fill:var(--gold-ink)}
+.face-lbl{font-family:'Cinzel',serif;font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--gold-ink);text-transform:uppercase;display:block;margin-bottom:3px}
+.face-val{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;line-height:1.25;color:var(--olive-dark);display:block}
+.face-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.face-dots i{width:6px;height:6px;border-radius:50%;background:rgba(184,150,58,.35);transition:.3s}
+.face-dots i.active{background:var(--gold);transform:scale(1.35)}
+.flip-hold{font-family:'Lato',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--olive);text-transform:uppercase;display:block;margin-bottom:22px}
+.map-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:linear-gradient(90deg,var(--gold-ink),#9C7D2C 50%,var(--gold));border-radius:40px;
+  font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.22em;color:#FBF9F1;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 24px rgba(110,85,26,.35);transition:transform .2s}
+.map-btn:active{transform:scale(.97)}
+.map-btn svg{width:14px;height:14px;fill:#FBF9F1}
+.map-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:17px;color:#4A5A3E;margin-top:14px}
+
+/* Hijri */
+.hj-card{max-width:300px;margin:30px auto 0;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#3F4F38,#222C1C);border:1px solid rgba(227,199,112,.4);box-shadow:0 26px 60px rgba(34,44,28,.4)}
+.hj-top{padding:16px 20px 13px;border-bottom:1px solid rgba(227,199,112,.25)}
+.hj-month{font-size:30px;color:var(--gold-lt);direction:rtl;line-height:1.4;display:block}
+.hj-month-en{font-family:'Cinzel',serif;font-weight:600;font-size:11.5px;letter-spacing:.3em;color:var(--sage-lt);text-transform:uppercase;display:block;margin-top:2px}
+.hj-body{padding:24px 20px 26px}
+.hj-day{font-size:96px;line-height:1;color:var(--ivory);direction:rtl;display:block;text-shadow:0 6px 20px rgba(0,0,0,.4);margin-bottom:12px}
+.hj-gem{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 14px;max-width:200px}
+.hj-gem i{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold-lt))}.hj-gem i.r{background:linear-gradient(to left,transparent,var(--gold-lt))}
+.hj-gem b{width:6px;height:6px;background:var(--gold-lt);transform:rotate(45deg)}
+.hj-full{font-size:25px;color:var(--gold-lt);direction:rtl;line-height:1.7;display:block}
+.hj-en{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16px;color:var(--sage-lt);display:block;margin-top:2px}
+.hj-time-box{margin-top:18px;padding-top:16px;border-top:1px solid rgba(227,199,112,.22)}
+.hj-g{font-size:21px;color:var(--ivory);direction:rtl;line-height:1.75;display:block}
+.hj-t{font-size:30px;color:var(--gold-lt);direction:rtl;line-height:1.5;display:block;margin-top:2px}
+.hj-t-en{font-family:'Lato',sans-serif;font-size:11.5px;letter-spacing:.2em;color:var(--sage-lt);text-transform:uppercase;display:block;margin-top:4px}
+.hj-cap{text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.6;color:#4A5A3E;margin-top:28px}
+
+/* Compliments */
+.bouq{width:96px;margin:0 auto 20px}.bouq img{width:100%;object-fit:contain}
+.love-text{text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.7;color:#4A5A3E;margin-bottom:22px;position:relative;z-index:1}
+.love-div{width:40%;height:1px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.love-label{font-family:'Cinzel',serif;font-weight:600;font-size:12px;letter-spacing:.24em;color:var(--gold-ink);text-transform:uppercase;position:relative;z-index:1}
+.love-name{text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(24px,6.6vw,29px);line-height:1.3;color:var(--olive-dark);margin-top:10px;position:relative;z-index:1}
+footer{padding:26px 20px 34px;text-align:center}
+footer a{font-family:'Lato',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--olive-deep);opacity:.7;text-decoration:none}
+
+.heart-particle{position:fixed;pointer-events:none;z-index:997;opacity:0;animation:heartFloat linear forwards}
+@keyframes heartFloat{0%{opacity:0;transform:translateY(0) rotate(var(--hr)) scale(var(--hs2,.5))}12%{opacity:1}80%{opacity:.65}100%{opacity:0;transform:translateY(var(--hy)) rotate(var(--hr2)) scale(.1)}}
+</style>
+</head>
+<body>
+
+<!-- Heart clip (scales to any size) + gold gradient for countdown rings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.01,0.0104167)" d="M50,24 C50,11 36,3 22,3 C7,3 2,17 2,27 C2,52 26,69 50,93 C74,69 98,52 98,27 C98,17 93,3 78,3 C64,3 50,11 50,24Z"/>
+    </clipPath>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8E7126"/><stop offset=".5" stop-color="#E3C770"/><stop offset="1" stop-color="#B8963A"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="bgblur"></div>
+
+<button id="music-btn" onclick="toggleMusic()" aria-label="Toggle music">
+  <svg id="ic-on" viewBox="0 0 24 24" style="display:none"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <svg id="ic-off" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21" stroke-width="1.8"/></svg>
+</button>
+
+<!-- ═════ STAGE: video → still, blurred wash, dua ═════ -->
+<div id="stage">
+  <div class="media" id="media">
+    <video id="vid" poster="poster.jpg" preload="auto" playsinline webkit-playsinline>
+      <source src="new-invitation-concept.mp4" type="video/mp4">
+    </video>
+    <img id="still" src="last-frame.jpg" alt="">
+    <img id="wash" src="bg-wash.jpg" alt="">
+  </div>
+
+  <div id="dua">
+    <div id="dua-block">
+      <div class="dua-line bl" style="--d:.0s"></div>
+      <p class="dua-arabic ar bl" style="--d:.15s"><span style="white-space:nowrap">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا</span><br><span style="white-space:nowrap">وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</span></p>
+      <div class="dua-line bl" style="--d:.35s"></div>
+      <p class="dua-trans bl" style="--d:.5s">Baraka Allahu lakuma<br>Wa baraka ʿalaykuma<br>Wa jamaʿa baynakuma fi khayr</p>
+      <p class="dua-label bl" style="--d:.7s">Marriage Blessing Dua</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═════ TAP TO OPEN ═════ -->
+<div id="tapui">
+  <div class="seal-ring"></div><div class="seal-ring r2"></div>
+  <div id="tap-prompt"><i>&#x2303;</i><b>Tap to Open</b><small>keep your phone unmuted</small></div>
+</div>
+
+<!-- ═════ PAGE CONTENT ═════ -->
+<main id="content">
+
+  <!-- HERO (text sits on the frosted card of the video) -->
+  <section id="hero">
+    <img class="lamp" id="lampL" src="silver-luxury-lamp.png" alt="" onerror="this.style.display='none'">
+    <img class="lamp" id="lampR" src="silver-luxury-lamp.png" alt="" onerror="this.style.display='none'" style="transform:scaleX(-1)">
+    <div id="hero-block">
+      <p class="h-bism ar bl" style="--d:.1s">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="h-sub bl opt" style="--d:.25s">In the name of Allah, the Most Beneficent, the Most Merciful</p>
+      <i class="gdiv bl" style="--d:.4s"></i>
+      <p class="h-ayah ar bl" style="--d:.55s">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+      <p class="h-trans bl" style="--d:.7s">&ldquo;And We created you in pairs&rdquo;</p>
+      <p class="h-attr bl" style="--d:.8s">QUR&rsquo;AN 78 : 8</p>
+      <div class="h-rings bl opt" style="--d:.95s"><img src="wedding-rings.png" alt="" onerror="this.style.display='none'"></div>
+      <p class="h-par bl" style="--d:1.05s">S/o. Late M. Mohamed Basheer, Manjakollai</p>
+      <p class="h-name bl" style="--d:1.2s">M. Hafees</p>
+      <p class="h-deg bl" style="--d:1.3s">D.C.A.(Camp : Bahrain)</p>
+      <span class="h-amp bl" style="--d:1.45s">&amp;</span>
+      <p class="h-par bl" style="--d:1.55s">D/o. Janab A. Abdul Salim, Koothur</p>
+      <p class="h-name bl" style="--d:1.7s">A. Surathul Sarikath Nisha</p>
+      <p class="h-deg bl" style="--d:1.8s">(Aalima)</p>
+      <i class="gdiv bl" style="--d:1.95s"></i>
+      <p class="h-inv bl" style="--d:2.1s">Request your esteemed presence with family and friends on the auspicious occasion of the marriage.</p>
+    </div>
+    <p class="scroll-cue bl" id="scroll-cue" style="--d:2.6s">Scroll<span>&#x2193;</span></p>
+  </section>
+
+  <!-- SCRATCH -->
+  <section class="sec" id="scratch">
+    <div class="panel">
+      <p class="eyebrow bl" style="--d:.05s">&#x2605; Reveal &#x2605;</p>
+      <h2 class="title bl" style="--d:.15s">Scratch To Discover</h2>
+      <p class="sub bl" style="--d:.25s">the Date</p>
+      <div class="s-circles bl" style="--d:.35s">
+        <div class="s-wrap" id="sw0"><div class="s-text" id="st0">03</div><canvas class="s-canvas" id="sc0"></canvas></div>
+        <div class="s-wrap" id="sw1"><div class="s-text" id="st1">Jan</div><canvas class="s-canvas" id="sc1"></canvas></div>
+        <div class="s-wrap" id="sw2"><div class="s-text" id="st2">2027</div><canvas class="s-canvas" id="sc2"></canvas></div>
+      </div>
+      <p class="s-hint bl" style="--d:.45s">Scratch each heart with your finger</p>
+      <p class="s-footer" id="sf">We are welcoming you.</p>
+      <img class="deco-flower l" src="side-flower.png" alt="" onerror="this.style.display='none'">
+      <img class="deco-flower r" src="side-flower.png" alt="" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="sec" id="countdown">
+    <div class="panel">
+      <img class="lamp cl" src="silver-luxury-lamp.png" alt="" onerror="this.style.display='none'">
+      <img class="lamp cr" src="silver-luxury-lamp.png" alt="" onerror="this.style.display='none'">
+      <p class="eyebrow bl" style="--d:.05s">Counting the Moments</p>
+      <h2 class="title bl" style="--d:.15s">Until Our Nikah</h2>
+      <div class="cd-grid bl" style="--d:.3s">
+        <div class="cd-unit"><div class="cd-ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="prg" id="rd" cx="50" cy="50" r="44"/></svg><span class="cd-num" id="cdays">00</span></div><span class="cd-name">Days</span></div>
+        <div class="cd-unit"><div class="cd-ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="prg" id="rh" cx="50" cy="50" r="44"/></svg><span class="cd-num" id="chours">00</span></div><span class="cd-name">Hours</span></div>
+        <div class="cd-unit"><div class="cd-ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="prg" id="rm" cx="50" cy="50" r="44"/></svg><span class="cd-num" id="cmins">00</span></div><span class="cd-name">Minutes</span></div>
+        <div class="cd-unit"><div class="cd-ring"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="prg" id="rs" cx="50" cy="50" r="44"/></svg><span class="cd-num" id="csecs">00</span></div><span class="cd-name">Seconds</span></div>
+      </div>
+      <p class="cd-note bl" id="cd-note" style="--d:.45s">Sunday, 3rd January 2027<br>at 11:30 AM, Insha Allah</p>
+      <p class="cd-done" id="cd-done">Alhamdulillah &mdash; the blessed day has arrived.</p>
+    </div>
+  </section>
+
+  <!-- EVENTS (flip) -->
+  <section class="sec" id="events">
+    <div class="panel">
+      <p class="eyebrow bl" style="--d:.05s">Venue</p>
+      <h2 class="title bl" style="--d:.15s">Our Celebration</h2>
+      <div class="swipe-hint bl" style="--d:.25s"><i></i><span>Swipe left or right to flip</span><i class="r"></i></div>
+      <div class="ctrl-row bl" style="--d:.3s">
+        <button id="pause-btn" onclick="toggleFlipPause()" aria-label="Pause or play">
+          <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <svg id="icon-play" viewBox="0 0 24 24" style="display:none"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+        <span class="ctrl-label" id="ctrl-label">Auto-flip on</span>
+      </div>
+      <div class="flip-progress bl" style="--d:.3s"><div class="flip-bar" id="flip-bar"></div></div>
+
+      <div class="flip-scene bl" id="flip-scene" style="--d:.4s">
+        <div class="flip-card" id="flip-card">
+          <div class="flip-face flip-front">
+            <div class="face-ribbon"><span class="face-badge">Event One</span><span class="face-name">Nikah</span><span class="face-sub">Ceremony</span></div>
+            <div class="face-body">
+              <div class="face-row"><span class="face-ico"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z"/></svg></span><span><span class="face-lbl">Date</span><span class="face-val">Sunday, 03 January 2027</span></span></div>
+              <div class="face-row"><span class="face-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7z"/></svg></span><span><span class="face-lbl">Time</span><span class="face-val">11:30 AM (Insha Allah)</span></span></div>
+              <div class="face-row"><span class="face-ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span><span class="face-lbl">Venue</span><span class="face-val">Jamiya Masjid,<br>Manjakollai</span></span></div>
+            </div>
+            <div class="face-dots"><i class="active"></i><i></i></div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="face-ribbon"><span class="face-badge">Event Two</span><span class="face-name">Grand Fest</span><span class="face-sub">Celebration</span></div>
+            <div class="face-body">
+              <div class="face-row"><span class="face-ico"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z"/></svg></span><span><span class="face-lbl">Date</span><span class="face-val">Sunday, 03 January 2027</span></span></div>
+              <div class="face-row"><span class="face-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7z"/></svg></span><span><span class="face-lbl">Time</span><span class="face-val">12:00 Noon onwards</span></span></div>
+              <div class="face-row"><span class="face-ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span><span class="face-lbl">Venue</span><span class="face-val">Al-Madhrasathul Hidhaya<br>Premises, Manjakollai</span></span></div>
+            </div>
+            <div class="face-dots"><i></i><i class="active"></i></div>
+          </div>
+        </div>
+      </div>
+      <span class="flip-hold bl" style="--d:.5s">Hold card &middot; pause auto-flip</span>
+
+      <a class="map-btn bl" style="--d:.55s" href="https://maps.app.goo.gl/UdY2HosgsVvhmd8i6" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open in Maps</a>
+      <p class="map-note bl" style="--d:.65s">Both events &mdash; Manjakollai</p>
+    </div>
+  </section>
+
+  <!-- HIJRI -->
+  <section class="sec" id="hijri">
+    <div class="panel">
+      <p class="eyebrow bl" style="--d:.05s">&#x2605; Islamic Calendar &#x2605;</p>
+      <div class="hj-card bl" style="--d:.2s">
+        <div class="hj-top"><span class="hj-month ar">رَجَب</span><span class="hj-month-en">Rajab</span></div>
+        <div class="hj-body">
+          <span class="hj-day ar">٢٤</span>
+          <div class="hj-gem"><i></i><b></b><i class="r"></i></div>
+          <span class="hj-full ar">٢٤ رَجَب ١٤٤٨ هـ</span>
+          <span class="hj-en">24 Rajab 1448 AH</span>
+          <div class="hj-time-box">
+            <span class="hj-g ar">الأحد ٣ يناير ٢٠٢٧م</span>
+            <span class="hj-t ar">الساعة ١١:٣٠ صباحاً</span>
+            <span class="hj-t-en">11:30 AM</span>
+          </div>
+        </div>
+      </div>
+      <p class="hj-cap bl" style="--d:.4s">&ldquo;A blessed union, sealed<br>in the sacred month of Rajab.&rdquo;</p>
+    </div>
+  </section>
+
+  <!-- COMPLIMENTS -->
+  <section class="sec" id="love">
+    <div class="panel">
+      <div class="bouq bl" style="--d:.05s"><img src="flower-bouquet.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+      <p class="love-text bl" style="--d:.2s">Your gracious presence and duas will make our day complete.</p>
+      <div class="love-div bl" style="--d:.3s"></div>
+      <p class="love-label bl" style="--d:.4s">With Best Compliments From</p>
+      <p class="love-name bl" style="--d:.5s">Mohamed Basheer <br>
+      &amp; <br>
+      Abdul Salim Families</p>
+      <img class="deco-flower l" src="side-flower.png" alt="" onerror="this.style.display='none'">
+      <img class="deco-flower r" src="side-flower.png" alt="" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <footer><a href="https://instagram.com/perf.cut" target="_blank" rel="noopener noreferrer">Made by &#64;perf.cut</a></footer>
+</main>
+
+<!-- Save-the-date popup -->
+<div class="paper-backdrop" id="paper-backdrop" onclick="closePaper()"></div>
+<div class="paper-popup" id="paper-popup" onclick="closePaper()">
+  <div class="paper-body">
+    <span class="paper-tag">Save the Date</span>
+    <span class="paper-date">03</span>
+    <span class="paper-month">January &middot; 2027</span>
+    <span class="paper-heart">&#x2665;</span>
+    <span class="paper-names">Hafees<br>&amp;<br>Surathul</span>
+    <span class="paper-tap">tap to close</span>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   LAYOUT — maps the video's frosted card onto any screen
+   Video is 720×1280. Frosted card ≈ x 58–664, y 150+.
+   ═══════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const stage=$('stage'), media=$('media'), vid=$('vid'), main=$('content'), root=document.documentElement;
+const SAFE={x0:80,x1:640,y0:196,y1:960};      /* usable text area on the card (video px) */
+const DUA_AT=3.3;                             /* dua starts at 3.3s of the video */
+let L={}, lastW=0, lastH=0;
+
+function layout(force){
+  const W=innerWidth, H=innerHeight;
+  if(!force && W===lastW && Math.abs(H-lastH)<140) return;   /* ignore mobile URL-bar resize jitter */
+  lastW=W; lastH=H;
+  const SW = (W/H > 9/16) ? Math.round(H*9/16) : W;           /* desktop → phone-shaped column */
+  const SH = H, left=(W-SW)/2;
+  const s = SH/1280, ox=(SW-720*s)/2;
+  stage.style.cssText=`left:${left}px;width:${SW}px;height:${SH}px`;
+  media.style.cssText=`left:${ox}px;top:0;width:${720*s}px;height:${SH}px`;
+  main.style.width=SW+'px';
+  $('hero').style.height=SH+'px';
+  $('bgblur').style.display = SW<W ? 'block':'none';
+  root.style.setProperty('--hs', Math.max(78,Math.min(108,(SW-32-40-24)/3))+'px');
+
+  const m=22;
+  const sx0=Math.max(ox+SAFE.x0*s,m), sx1=Math.min(ox+SAFE.x1*s,SW-m);
+  const sy0=SAFE.y0*s, sy1=SAFE.y1*s;
+  L={SW,SH,s,ox,sx0,sx1,sy0,sy1,sw:sx1-sx0,sh:sy1-sy0,left};
+
+  /* tap UI */
+  const sealX=left+ox+360*s, sealY=710*s;
+  document.querySelectorAll('.seal-ring').forEach(r=>{r.style.left=sealX+'px';r.style.top=sealY+'px'});
+  const tp=$('tap-prompt'); tp.style.left=(left+SW/2)+'px'; tp.style.top=(1110*s)+'px';
+
+  fitBlock($('dua-block'),320,false);
+  fitHero();
+}
+function fitBlock(el,dw,allowCompact){
+  const nh=el.offsetHeight;
+  let k=Math.min(L.sw/dw, L.sh/nh, 1.1);
+  el.style.left=(L.sx0+(L.sw-dw*k)/2)+'px';
+  el.style.top =(L.sy0+(L.sh-nh*k)/2)+'px';
+  el.style.transform=`scale(${k})`;
+  return k;
+}
+function fitHero(){
+  const el=$('hero-block'); el.classList.remove('compact');
+  let nh=el.offsetHeight, k=Math.min(L.sw/320,L.sh/nh,1.1);
+  if(k<.9){ el.classList.add('compact'); nh=el.offsetHeight; k=Math.min(L.sw/320,L.sh/nh,1.1); }
+  el.style.left=(L.sx0+(L.sw-320*k)/2)+'px';
+  el.style.top =(L.sy0+(L.sh-nh*k)/2)+'px';
+  el.style.transform=`scale(${k})`;
+  /* lamps hang from the card's top corners */
+  const lh=Math.round(70*Math.min(1.1,L.s/.66)), lampTop=L.sy0-lh*.35;
+  ['lampL','lampR'].forEach((id,i)=>{const l=$(id); l.style.height=lh+'px'; l.style.top=lampTop+'px';
+    if(i===0) l.style.left=(L.sx0-6)+'px'; else l.style.left=(L.sx1-6-lh*(l.naturalWidth/(l.naturalHeight||1)||.5))+'px';});
+  const cue=$('scroll-cue'); cue.style.top=(1050*L.s)+'px';
+}
+addEventListener('resize',()=>layout(false));
+layout(true);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>layout(true));
+addEventListener('load',()=>layout(true));
+
+/* ═══════════════════════════════════════════════════════════
+   MUSIC — Web Audio (starts in the SAME tap that starts the video)
+   ═══════════════════════════════════════════════════════════ */
+const AC=window.AudioContext||window.webkitAudioContext;
+let audioCtx=null,gainNode=null,sourceNode=null,audioBuffer=null,musicOn=false,pendingPlay=false;
+function getCtx(){ if(!audioCtx){audioCtx=new AC();gainNode=audioCtx.createGain();gainNode.gain.value=0;gainNode.connect(audioCtx.destination);} return audioCtx; }
+(function preloadAudio(){
+  const ctx=getCtx(); $('music-btn').classList.add('loading');
+  fetch('music.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+   .then(ab=>new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej)))
+   .then(buf=>{audioBuffer=buf;$('music-btn').classList.remove('loading');if(pendingPlay){pendingPlay=false;_startSource();}})
+   .catch(()=>$('music-btn').classList.remove('loading'));
+})();
+function _startSource(){
+  if(!audioBuffer||!audioCtx)return;
+  if(sourceNode){try{sourceNode.stop();sourceNode.disconnect();}catch(e){}sourceNode=null;}
+  sourceNode=audioCtx.createBufferSource(); sourceNode.buffer=audioBuffer; sourceNode.loop=true; sourceNode.connect(gainNode);
+  const now=audioCtx.currentTime; gainNode.gain.cancelScheduledValues(now); gainNode.gain.setValueAtTime(0,now); gainNode.gain.linearRampToValueAtTime(1,now+2);
+  sourceNode.start(0); musicOn=true; setIcons(true);
+}
+function startMusicSync(){
+  if(musicOn)return; const ctx=getCtx(); ctx.resume();
+  if(audioBuffer)_startSource(); else {pendingPlay=true;setIcons(true);}
+}
+function setIcons(p){ $('ic-on').style.display=p?'block':'none'; $('ic-off').style.display=p?'none':'block'; }
+function toggleMusic(){
+  if(musicOn){
+    const now=audioCtx.currentTime; gainNode.gain.cancelScheduledValues(now); gainNode.gain.setValueAtTime(gainNode.gain.value,now); gainNode.gain.linearRampToValueAtTime(0,now+.6);
+    setTimeout(()=>{if(sourceNode){try{sourceNode.stop();}catch(e){}} musicOn=false;pendingPlay=false;setIcons(false);},650);
+  } else startMusicSync();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONFETTI
+   ═══════════════════════════════════════════════════════════ */
+let _cc=null,_fire=null;
+function getConfetti(){ if(!_fire&&window.confetti){_cc=document.createElement('canvas');_cc.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:800;';document.body.appendChild(_cc);_fire=confetti.create(_cc,{resize:true,useWorker:false});} return _fire; }
+function fireCannon(){
+  const fire=getConfetti(); if(!fire)return;
+  const B={ticks:300,decay:.92,gravity:1,startVelocity:55,scalar:1,shapes:['square','circle'],colors:['#B8963A','#E3C770','#F1E1A6','#FFFFFF','#A9B89A','#CBD6BF','#F6F2E6','#56654A']};
+  fire({...B,angle:60,spread:60,particleCount:60,origin:{x:.1,y:.88}});
+  fire({...B,angle:120,spread:60,particleCount:60,origin:{x:.9,y:.88}});
+  fire({...B,angle:90,spread:80,particleCount:80,origin:{x:.5,y:.88},startVelocity:60});
+}
+
+/* ═══════════════════════════════════════════════════════════
+   OPENING SEQUENCE
+   tap → video + music start together → dua @3.3s → hero
+   ═══════════════════════════════════════════════════════════ */
+let opened=false, duaShown=false, cannon=false, ended=false;
+function openInvitation(){
+  if(opened)return; opened=true;
+  startMusicSync();                                   /* sync, inside the tap */
+  let p; try{ p=vid.play(); }catch(e){ p=Promise.reject(e); }
+  $('tapui').classList.add('gone'); setTimeout(()=>{$('tapui').style.display='none';},800);
+  if(p&&p.catch) p.catch(()=>fallbackSequence());
+  vid.addEventListener('error',fallbackSequence,{once:true});
+  vid.addEventListener('ended',onVideoEnd,{once:true});
+  requestAnimationFrame(watch);
+}
+function watch(){
+  const t=vid.currentTime;
+  if(!cannon && t>=1.7){cannon=true;fireCannon();}
+  if(!duaShown && t>=DUA_AT) showDua();
+  if(!ended) requestAnimationFrame(watch);
+}
+function onVideoEnd(){ if(ended)return; ended=true; stage.classList.add('ended'); if(!duaShown) showDua(); }
+function fallbackSequence(){            /* if the video cannot play: still show the full experience */
+  if(ended&&duaShown)return; stage.classList.add('ended');
+  setTimeout(()=>{ if(!cannon){cannon=true;fireCannon();} },600);
+  setTimeout(()=>{ ended=true; if(!duaShown) showDua(); },1200);
+}
+function showDua(){
+  if(duaShown)return; duaShown=true;
+  fitBlock($('dua-block'),320,false);
+  $('dua').classList.add('show');
+  setTimeout(()=>$('dua').classList.add('out'),6200);       /* same timing as the old invitation */
+  setTimeout(showHero,7400);
+}
+function showHero(){
+  heroShown=true;
+  $('hero-block').classList.add('show');
+  $('scroll-cue').classList.add('in');
+  document.body.classList.add('unlocked');
+  onScroll();
+}
+(function attachTap(){
+  const t=$('tapui'); let tapped=false;
+  t.addEventListener('touchend',e=>{e.preventDefault(); if(tapped)return; tapped=true; openInvitation();},{passive:false,once:true});
+  t.addEventListener('click',()=>{ if(tapped)return; tapped=true; openInvitation(); },{once:true});
+})();
+
+/* Hero fades into the blurred sage wash while scrolling (rAF-throttled = less lag) */
+let heroShown=false, scrollTick=false;
+const lampEls=[$('lampL'),$('lampR')];
+function onScroll(){ if(scrollTick)return; scrollTick=true; requestAnimationFrame(()=>{scrollTick=false;applyScroll();}); }
+function applyScroll(){
+  const h=L.SH||innerHeight, p=Math.min(1,Math.max(0,scrollY/(h*.6)));
+  $('wash').style.opacity=p;
+  if(!heroShown)return;                       /* hero + lamps stay hidden until the dua has ended */
+  $('hero-block').style.opacity=Math.max(0,1-p*1.3);
+  $('scroll-cue').style.opacity=Math.max(0,1-p*3);
+  const lo=Math.max(0,.95-p*1.3); lampEls.forEach(l=>l.style.opacity=lo);
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+document.addEventListener('transitionend',e=>{ if(e.propertyName==='filter'&&e.target.classList&&e.target.classList.contains('bl')&&(e.target.classList.contains('in')||e.target.closest('.show'))) e.target.classList.add('fin'); });
+
+/* ═══════════════════════════════════════════════════════════
+   BLUR → CLEAR on scroll (every .bl outside hero/dua)
+   ═══════════════════════════════════════════════════════════ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.sec .bl').forEach(el=>io.observe(el));
+
+/* ═══════════════════════════════════════════════════════════
+   SCRATCH CARDS
+   ═══════════════════════════════════════════════════════════ */
+const THRESHOLD=.5, done=[false,false,false];
+function heartPath2D(w,h){
+  const sx=w/100, sy=h/96, p=new Path2D(), X=v=>v*sx, Y=v=>v*sy;
+  p.moveTo(X(50),Y(24)); p.bezierCurveTo(X(50),Y(11),X(36),Y(3),X(22),Y(3));
+  p.bezierCurveTo(X(7),Y(3),X(2),Y(17),X(2),Y(27)); p.bezierCurveTo(X(2),Y(52),X(26),Y(69),X(50),Y(93));
+  p.bezierCurveTo(X(74),Y(69),X(98),Y(52),X(98),Y(27)); p.bezierCurveTo(X(98),Y(17),X(93),Y(3),X(78),Y(3));
+  p.bezierCurveTo(X(64),Y(3),X(50),Y(11),X(50),Y(24)); p.closePath(); return p;
+}
+const rose=new Image(); let roseOK=false; rose.onload=()=>{roseOK=true;}; rose.src='scratch-rose.png';   /* the eraser brush */
+function initScratch(idx){
+  const canvas=$('sc'+idx), wrap=$('sw'+idx);
+  const w=Math.max(Math.round(wrap.offsetWidth),80), h=Math.round(w*.96);
+  canvas.width=w; canvas.height=h;
+  const ctx=canvas.getContext('2d'), hp=heartPath2D(w,h);
+  /* coverage grid (4px cells) — no getImageData at all, so it stays smooth and never hits the canvas-taint error */
+  const cs=4, gw=Math.ceil(w/cs), gh=Math.ceil(h/cs), inside=new Uint8Array(gw*gh), hit=new Uint8Array(gw*gh); let total=0, got=0;
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++) if(ctx.isPointInPath(hp,gx*cs+cs/2,gy*cs+cs/2)){inside[gy*gw+gx]=1;total++;}
+  function attach(){
+    ctx.globalCompositeOperation='destination-out';
+    const bs=Math.round(w*.26);                      /* small rose */
+    let drawing=false,lx=null,ly=null;
+    const pos=e=>{const rc=canvas.getBoundingClientRect(),src=e.touches?e.touches[0]:e;return{x:(src.clientX-rc.left)*(w/rc.width),y:(src.clientY-rc.top)*(h/rc.height)};};
+    function mark(x,y){
+      const r=bs*.4, x0=Math.max(0,Math.floor((x-r)/cs)), x1=Math.min(gw-1,Math.floor((x+r)/cs)), y0=Math.max(0,Math.floor((y-r)/cs)), y1=Math.min(gh-1,Math.floor((y+r)/cs));
+      for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const i=gy*gw+gx; if(inside[i]&&!hit[i]){const dx=gx*cs+cs/2-x,dy=gy*cs+cs/2-y; if(dx*dx+dy*dy<=r*r){hit[i]=1;got++;}}}
+    }
+    function stamp(x,y){
+      mark(x,y);
+      if(roseOK){ctx.save();ctx.translate(x,y);ctx.rotate(Math.random()*6.2832);ctx.drawImage(rose,-bs/2,-bs/2,bs,bs);ctx.restore();}
+      else{ctx.beginPath();ctx.arc(x,y,bs*.5,0,6.2832);ctx.fill();}
+    }
+    function draw(e){
+      if(!drawing||done[idx])return; e.preventDefault();
+      const p=pos(e);
+      if(lx===null) stamp(p.x,p.y);
+      else{const dx=p.x-lx,dy=p.y-ly,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(bs*.4)));for(let i=1;i<=n;i++)stamp(lx+dx*i/n,ly+dy*i/n);}
+      lx=p.x; ly=p.y;
+      check(idx,ctx,w,h,got/total);
+    }
+    function end(){ if(!drawing)return; drawing=false; lx=ly=null; check(idx,ctx,w,h,got/total); }
+    canvas.addEventListener('mousedown',e=>{drawing=true;draw(e)});
+    canvas.addEventListener('mousemove',draw);
+    addEventListener('mouseup',end);
+    canvas.addEventListener('touchstart',e=>{drawing=true;draw(e)},{passive:false});
+    canvas.addEventListener('touchmove',draw,{passive:false});
+    canvas.addEventListener('touchend',end); canvas.addEventListener('touchcancel',end);
+  }
+  function fallback(){
+    ctx.save(); ctx.clip(hp);
+    const g=ctx.createRadialGradient(w*.42,h*.35,0,w/2,h/2,w/2);
+    g.addColorStop(0,'#F1E1A6');g.addColorStop(.4,'#E3C770');g.addColorStop(.75,'#B8963A');g.addColorStop(1,'#8E7126');
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='rgba(70,48,6,.6)'; ctx.font=`700 ${Math.round(w*.13)}px Lato,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('SCRATCH',w/2,h*.44); ctx.fillText('HERE',w/2,h*.58); ctx.restore(); attach();
+  }
+  const img=new Image(); img.onload=()=>{ctx.save();ctx.clip(hp);ctx.drawImage(img,0,0,w,h);ctx.restore();attach();}; img.onerror=fallback; img.src='heart.png';
+}
+function check(idx,ctx,w,h,frac){
+  if(done[idx])return;
+  if(frac>THRESHOLD){
+    done[idx]=true; ctx.clearRect(0,0,w,h);
+    const t=$('st'+idx); t.classList.add('revealed'); setTimeout(()=>{t.style.transform='scale(1)'},520);
+    spawnParticles($('sw'+idx));
+    if(done.every(Boolean)){setTimeout(()=>$('sf').classList.add('on'),600);setTimeout(showPaper,1000);}
+  }
+}
+function showPaper(){
+  document.body.classList.add('popup-open'); $('paper-backdrop').classList.add('on'); $('paper-popup').classList.add('falling');
+  setTimeout(()=>{const f=getConfetti();if(f)f({particleCount:80,spread:60,startVelocity:34,origin:{x:.5,y:.58},ticks:260,colors:['#B8963A','#E3C770','#A9B89A','#F6F2E6','#CBD6BF'],scalar:.85});},700);
+}
+function closePaper(){
+  document.body.classList.remove('popup-open');
+  const p=$('paper-popup'); p.style.transition='opacity .3s ease,transform .3s ease'; p.style.opacity='0'; p.style.transform='translate(-50%,-75%) rotate(5deg)';
+  $('paper-backdrop').classList.remove('on');
+  setTimeout(()=>{p.classList.remove('falling');p.style.transition=p.style.opacity=p.style.transform='';},360);
+}
+function spawnParticles(src){
+  const r=src.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#B8963A','#E3C770','#F6F2E6','#A9B89A','#56654A'];
+  for(let i=0;i<24;i++){
+    const p=document.createElement('div');p.className='prtcl';
+    const size=3+Math.random()*6,a=Math.random()*Math.PI*2,dist=35+Math.random()*85,dur=.7+Math.random()*.8;
+    p.style.cssText=`left:${cx}px;top:${cy}px;width:${size}px;height:${size}px;background:${cols[Math.floor(Math.random()*cols.length)]};box-shadow:0 0 5px rgba(184,150,58,.5);`;
+    document.body.appendChild(p);
+    p.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*dist-size/2}px,${Math.sin(a)*dist-55-size/2}px) scale(.1)`,opacity:0}],{duration:dur*1000,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'});
+    setTimeout(()=>p.remove(),dur*1000+60);
+  }
+}
+let scratchInited=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!scratchInited){scratchInited=true;[0,1,2].forEach(initScratch);}},{threshold:.2}).observe($('scratch'));
+
+/* ═══════════════════════════════════════════════════════════
+   COUNTDOWN — gold rings (target is timezone-safe: IST)
+   ═══════════════════════════════════════════════════════════ */
+const TARGET=new Date('2027-01-03T11:30:00+05:30').getTime();
+const START =new Date('2026-12-10T00:00:00+05:30').getTime();
+const TOTAL_DAYS=Math.max(1,Math.ceil((TARGET-START)/86400000));
+const C=276.46, prev={};
+function setRing(id,frac){
+  const el=$(id), off=C*(1-Math.min(1,Math.max(0,frac)));
+  const was=prev[id]; el.classList.toggle('nt', was!==undefined && frac>was+.01);
+  el.style.strokeDashoffset=off; prev[id]=frac;
+}
+function setNum(id,val){const el=$(id); if(el.textContent!==val){el.textContent=val;el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');}}
+function tickCD(){
+  let diff=TARGET-Date.now();
+  if(diff<=0){
+    ['cdays','chours','cmins','csecs'].forEach(i=>$(i).textContent='00');
+    ['rd','rh','rm','rs'].forEach(i=>setRing(i,0));
+    $('cd-done').style.display='block'; $('cd-note').style.display='none'; return;
+  }
+  const d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+  setNum('cdays',String(d).padStart(2,'0')); setNum('chours',String(h).padStart(2,'0'));
+  setNum('cmins',String(m).padStart(2,'0')); setNum('csecs',String(s).padStart(2,'0'));
+  setRing('rd',diff/86400000/TOTAL_DAYS); setRing('rh',h/24); setRing('rm',m/60); setRing('rs',s/60);
+}
+tickCD(); setInterval(tickCD,1000);
+
+/* ═══════════════════════════════════════════════════════════
+   FLIP CARD (Nikah ⇄ Grand Fest)
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  const card=$('flip-card'),scene=$('flip-scene'),bar=$('flip-bar');
+  let isFlipped=false,paused=false,progress=0,rafId=null,lastTime=null,rot=0;
+  const INTERVAL=5500,SWIPE=40;
+  function flip(){isFlipped=!isFlipped;rot+=180;card.style.transform=`rotateY(${rot}deg)`;progress=0;lastTime=null;bar.style.transform='scaleX(0)';}
+  function tick(ts){
+    if(!paused){if(lastTime===null)lastTime=ts;const d=ts-lastTime;lastTime=ts;progress+=d/INTERVAL*100;bar.style.transform='scaleX('+Math.min(progress,100)/100+')';if(progress>=100)flip();}
+    else lastTime=null;
+    rafId=requestAnimationFrame(tick);
+  }
+  let tX=0,tY=0,swiping=false,hold=null;
+  scene.addEventListener('touchstart',e=>{tX=e.touches[0].clientX;tY=e.touches[0].clientY;swiping=false;hold=setTimeout(()=>{paused=true;},180);},{passive:true});
+  scene.addEventListener('touchmove',e=>{const dx=Math.abs(e.touches[0].clientX-tX),dy=Math.abs(e.touches[0].clientY-tY);if(dx>12&&dx>dy){swiping=true;clearTimeout(hold);e.preventDefault();}},{passive:false});
+  scene.addEventListener('touchend',e=>{clearTimeout(hold);const dx=e.changedTouches[0].clientX-tX;if(swiping&&Math.abs(dx)>SWIPE)flip();paused=window._userPaused||false;swiping=false;},{passive:true});
+  scene.addEventListener('mouseenter',()=>{paused=true}); scene.addEventListener('mouseleave',()=>{paused=window._userPaused||false});
+  window._flip={get paused(){return paused;},set paused(v){paused=v;}};
+  new IntersectionObserver(es=>{if(es[0].isIntersecting&&!rafId){lastTime=null;rafId=requestAnimationFrame(tick);}else if(!es[0].isIntersecting&&rafId){cancelAnimationFrame(rafId);rafId=null;}},{threshold:.3}).observe($('events'));
+})();
+function toggleFlipPause(){
+  window._userPaused=!window._userPaused; window._flip.paused=window._userPaused;
+  const p=window._userPaused;
+  $('icon-pause').style.display=p?'none':'block'; $('icon-play').style.display=p?'block':'none';
+  $('ctrl-label').textContent=p?'Auto-flip off':'Auto-flip on';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLL HEARTS (soft sage & gold)
+   ═══════════════════════════════════════════════════════════ */
+const HP=[{f:'#56654A',g:'rgba(86,101,74,.5)'},{f:'#B8963A',g:'rgba(184,150,58,.55)'},{f:'#A9B89A',g:'rgba(169,184,154,.5)'},{f:'#E3C770',g:'rgba(227,199,112,.5)'},{f:'#F6F2E6',g:'rgba(246,242,230,.5)'},{f:'#CBD6BF',g:'rgba(203,214,191,.5)'},{f:'#8E7126',g:'rgba(142,113,38,.45)'}];
+const heartSVG=(f,s)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${s}" height="${s}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="${f}"/></svg>`;
+let liveHearts=0;
+function spawnHeart(pos){
+  const pal=HP[Math.floor(Math.random()*HP.length)],size=10+Math.floor(Math.random()*14),el=document.createElement('div');
+  el.className='heart-particle'; el.innerHTML=heartSVG(pal.f,size); el.style.filter=`drop-shadow(0 0 3px ${pal.g})`;
+  const x=pos?pos.x:15+Math.random()*(innerWidth-30), y=pos?pos.y:innerHeight*(.2+Math.random()*.6);
+  const rise=-(60+Math.random()*110),r1=(Math.random()-.5)*40,r2=r1+(Math.random()-.5)*55,dur=1.1+Math.random()*1.1,ss=.5+Math.random()*.65;
+  el.style.cssText+=`left:${x}px;top:${y}px;--hy:${rise}px;--hr:${r1}deg;--hr2:${r2}deg;--hs2:${ss};animation-duration:${dur}s;`;
+  document.body.appendChild(el); liveHearts++; setTimeout(()=>{el.remove();liveHearts--;},dur*1000+120);
+}
+let tT=0;
+document.addEventListener('touchmove',e=>{
+  if(!document.body.classList.contains('unlocked'))return;
+  if(e.target.closest&&e.target.closest('.s-canvas'))return;       /* no hearts while scratching */
+  const n=Date.now(); if(n-tT<150||liveHearts>=8)return; tT=n;      /* fewer + capped */
+  const t=e.touches[0]; spawnHeart({x:t.clientX+(Math.random()-.5)*22,y:t.clientY+(Math.random()-.5)*22});
+},{passive:true});
+</script>
+</body>
+  </html>
